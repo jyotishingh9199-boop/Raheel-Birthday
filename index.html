@@ -1,0 +1,182 @@
+Here's a complete romantic birthday surprise webpage for Raheel! Save this as an HTML file and host it for free.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise for Raheel ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b69 25%, #000000 50%, #4a0e4f 75%, #1a0033 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: none;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #c71585);
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.6);
+        }
+
+        .surprise-btn:active {
+            transform: scale(0.95);
+        }
+
+        .message {
+            display: none;
+            max-width: 90vw;
+            margin: 0 auto;
+        }
+
+        .message h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #dda0dd, #ff69b4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 3s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+        }
+
+        @keyframes textGlow {
+            0% { filter: drop-shadow(0 0 10px #ff69b4); }
+            100% { filter: drop-shadow(0 0 30px #ff1493); }
+        }
+
+        .message p {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            color: #ffddf4;
+            margin: 15px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            text-shadow: 0 0 20px rgba(255, 221, 244, 0.5);
+        }
+
+        .ending {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: #ff69b4;
+            margin-top: 30px;
+            font-style: italic;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkleAnim 2s infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            .surprise-btn {
+                padding: 15px 30px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <button class="surprise-btn" id="surpriseBtn">Tap for a Surprise ❤️</button>
+        
+        <div class="message" id="message">
+            <h1>Happy Birthday Raheel ❤️</h1>
+            <p>You are the best thing in my life 💕</p>
+            <p>I am lucky to have you 😘</p>
+            <p class="ending">Forever yours 💖</p>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuT2/LMeSwFJHf
